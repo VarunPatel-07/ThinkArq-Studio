@@ -1,0 +1,285 @@
+/* ==========================================================================
+   Home page redesign — scoped under .home
+   Motion rules: transform/opacity only, strong ease-out for entrances,
+   linear for constant motion, hover gated to fine pointers,
+   reduced-motion keeps fades and drops movement.
+   ========================================================================== */
+
+.home {
+  --ink: #191a23;
+  --ink-deep: #0e0f15;
+  --lime: #b9ff66;
+  --paper: #f3f3f3;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+/* Same widths as .think-arq-container, but only sets horizontal padding,
+   so Tailwind's py-* / pt-* utilities still apply. */
+.home-wrap {
+  width: 100%;
+  padding-left: 16px;
+  padding-right: 16px;
+}
+@media only screen and (min-width: 1199px) {
+  .home-wrap {
+    width: calc(100% - 200px);
+    max-width: 1300px;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 0;
+    padding-right: 0;
+  }
+}
+
+/* ---------- Pressable feedback ---------- */
+.home-press {
+  transition: transform 160ms var(--ease-out), background-color 200ms ease, color 200ms ease;
+}
+.home-press:active {
+  transform: scale(0.97);
+}
+
+/* ---------- Hero ---------- */
+.home-hero-grid {
+  background-image:
+    linear-gradient(to right, rgb(255 255 255 / 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 255 255 / 0.06) 1px, transparent 1px);
+  background-size: 72px 72px;
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 40%, #000 30%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 40%, #000 30%, transparent 100%);
+}
+
+.home-spot {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 720px;
+  height: 720px;
+  margin: -360px 0 0 -360px;
+  border-radius: 9999px;
+  background: radial-gradient(circle, rgb(185 255 102 / 0.22) 0%, rgb(185 255 102 / 0.06) 35%, transparent 65%);
+  pointer-events: none;
+  will-change: transform;
+  opacity: 0;
+  transition: opacity 600ms ease;
+}
+.home-spot[data-active="true"] {
+  opacity: 1;
+}
+
+/* Headline: each line slides up out of its own mask */
+.home-line {
+  display: block;
+  overflow: hidden;
+  /* room for descenders so the mask doesn't clip them */
+  padding-bottom: 0.06em;
+  margin-bottom: -0.06em;
+}
+.home-line > span {
+  display: inline-block;
+  transform: translateY(105%);
+  animation: home-line-up 1100ms var(--ease-out) forwards;
+  animation-delay: var(--d, 0ms);
+}
+@keyframes home-line-up {
+  to {
+    transform: translateY(0);
+  }
+}
+
+/* Generic entrance used by hero copy */
+.home-rise {
+  opacity: 0;
+  transform: translateY(16px);
+  animation: home-rise 900ms var(--ease-out) forwards;
+  animation-delay: var(--d, 0ms);
+}
+@keyframes home-rise {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Blinking caret after "Disrupt" */
+.home-caret {
+  display: inline-block;
+  width: 0.12em;
+  height: 0.72em;
+  margin-left: 0.06em;
+  background: var(--lime);
+  vertical-align: baseline;
+  animation: home-blink 1.1s steps(1) infinite;
+}
+@keyframes home-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* Live dot */
+.home-dot {
+  position: relative;
+}
+.home-dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background: inherit;
+  animation: home-ping 2s var(--ease-out) infinite;
+}
+@keyframes home-ping {
+  from {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+  to {
+    transform: scale(2.6);
+    opacity: 0;
+  }
+}
+
+/* Rotating badge */
+.home-orbit-text {
+  animation: home-spin 22s linear infinite;
+  transform-origin: center;
+}
+@keyframes home-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.home-orbit-core {
+  transition: transform 300ms var(--ease-out);
+}
+.home-orbit-core svg {
+  transition: transform 300ms var(--ease-out);
+}
+
+/* ---------- Marquees ---------- */
+.home-marquee {
+  mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
+}
+.home-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: home-marquee var(--speed, 40s) linear infinite;
+}
+.home-marquee-track[data-reverse="true"] {
+  animation-direction: reverse;
+}
+@keyframes home-marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.home-outline-text {
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--lime);
+}
+
+/* ---------- Scroll reveal ---------- */
+.home-reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 900ms var(--ease-out),
+    transform 900ms var(--ease-out);
+  transition-delay: var(--d, 0ms);
+}
+.home-reveal[data-visible="true"] {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ---------- Service rows ---------- */
+.home-row-arrow {
+  transition: transform 300ms var(--ease-out);
+}
+.home-row-label {
+  transition: transform 300ms var(--ease-out);
+}
+
+/* ---------- Process steps (scroll-driven, progressive enhancement) ---------- */
+@supports (animation-timeline: view()) {
+  .home-step-num {
+    animation: home-step-light linear both;
+    animation-timeline: view();
+    animation-range: entry 60% cover 45%;
+  }
+  @keyframes home-step-light {
+    from {
+      color: rgb(255 255 255 / 0.14);
+    }
+    to {
+      color: var(--lime);
+    }
+  }
+}
+
+/* ---------- Team ---------- */
+.home-team-photo {
+  transition: transform 500ms var(--ease-out);
+}
+
+/* ---------- Hover (fine pointers only) ---------- */
+@media (hover: hover) and (pointer: fine) {
+  .home-orbit:hover .home-orbit-core {
+    transform: scale(1.06);
+  }
+  .home-orbit:hover .home-orbit-core svg {
+    transform: rotate(-45deg);
+  }
+  .home-row:hover .home-row-arrow {
+    transform: translateX(4px) rotate(-45deg);
+  }
+  .home-row:hover .home-row-label {
+    transform: translateX(6px);
+  }
+  .home-team-card:hover .home-team-photo {
+    transform: translateY(-6px) rotate(-2deg);
+  }
+  .home-btn-arrow {
+    transition: transform 300ms var(--ease-out);
+  }
+  .home-btn:hover .home-btn-arrow {
+    transform: rotate(-45deg);
+  }
+}
+
+/* ---------- Reduced motion: keep fades, drop movement ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .home-line > span {
+    transform: none;
+    animation: home-fade 400ms ease forwards;
+  }
+  .home-rise {
+    transform: none;
+    animation: home-fade 400ms ease forwards;
+  }
+  .home-reveal,
+  .home-reveal[data-visible="true"] {
+    transform: none;
+    transition: opacity 400ms ease;
+  }
+  .home-orbit-text,
+  .home-marquee-track,
+  .home-dot::after {
+    animation: none;
+  }
+  .home-spot {
+    display: none;
+  }
+}
+@keyframes home-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}

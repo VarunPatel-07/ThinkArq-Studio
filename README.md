@@ -2,16 +2,14 @@ This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-
 
 ## Getting Started
 
-First, run the development server:
+> **This project uses pnpm only.** `npm install` / `yarn install` are blocked on purpose,
+> so we never end up with a second lockfile. Install pnpm with `corepack enable` (or `npm i -g pnpm`).
+
+First, install dependencies and run the development server:
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
+pnpm install
 pnpm dev
-# or
-bun dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
