@@ -1,6 +1,7 @@
 import Footer from "@/app/Components/Footer";
 import Navbar from "@/app/Components/Navbar/Navbar";
 import { SitemapItem } from "@/app/Components/SitemapItem";
+import PageHeader from "@/app/Components/Common/PageHeader";
 import { HirePageArray } from "@/app/Constant/HirePagesArray";
 import { AiMlServicesDataArray } from "@/app/Constant/Services/Ai-Ml-Services";
 import { DataEngineeringServiceArray } from "@/app/Constant/Services/DataEngineeringService";
@@ -42,60 +43,57 @@ export const metadata: Metadata = {
   },
 };
 
+const GROUPS = [
+  { title: "AI & Machine Learning", items: AiMlServicesDataArray },
+  { title: "Data & Analytics", items: DataEngineeringServiceArray },
+  { title: "Design & Marketing", items: DigitalMarketingServices },
+  { title: "Hire", items: HirePageArray },
+];
+
+const PAGES = [
+  { text: "Home", href: "/" },
+  { text: "About", href: "/about-us" },
+  { text: "Services", href: "/services" },
+  { text: "Hire", href: "/hire" },
+  { text: "Contact", href: "/contact" },
+  { text: "Privacy Policy", href: "/privacy-policy" },
+];
+
 export default function SitemapPage() {
   return (
-    <div className="w-full h-full">
+    <div className="w-full h-full overflow-x-clip">
       <Navbar />
-      <div className="mx-auto max-w-7xl px-6 pt-[90px]">
-        <div className="py-5 lg:py-12 xl:py-16">
-          {/* Title */}
-          <h1 className="mb-16 text-center text-5xl font-bold">Sitemap</h1>
+      <main className="pt-[88px]">
+        <PageHeader
+          crumbs={[{ label: "Sitemap" }]}
+          title="Sitemap"
+          description="Every page on Think Arq in one place — services, hiring options and company pages."
+        />
+        <div className="home-wrap pt-16 md:pt-24 flex flex-col">
+          {[{ title: "Pages", items: PAGES }, ...GROUPS].map((group) => (
+            <section
+              key={group.title}
+              className="grid lg:grid-cols-12 gap-6 lg:gap-12 border-t border-[#191A23]/10 py-10 md:py-14 last:border-b">
+              <div className="lg:col-span-4">
+                <h2 className="font-space-grotesk text-2xl md:text-3xl font-bold tracking-[-0.03em] text-[#191A23]">
+                  {group.title}
+                </h2>
+                <p className="mt-2 font-space-grotesk text-sm tabular-nums text-[#191A23]/45">
+                  {group.items.length} {group.items.length === 1 ? "page" : "pages"}
+                </p>
+              </div>
+              <ul className="lg:col-span-8 grid sm:grid-cols-2 gap-2">
+                {group.items.map((item) => (
+                  <li key={item.href}>
+                    <SitemapItem label={item.text} href={item.href} />
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ))}
         </div>
-
-        {/* Data Engineering */}
-        <div className="mb-20">
-          <h2 className="mb-8 text-3xl font-semibold">Digital Marketing Services</h2>
-
-          <div className="flex flex-wrap gap-4">
-            {DigitalMarketingServices.map((item) => (
-              <SitemapItem key={item.id} label={item.text} href={item.href} />
-            ))}
-          </div>
-        </div>
-
-        {/* AI / ML Services */}
-        <div className="w-full mb-20">
-          <h2 className="mb-8 text-3xl font-semibold">Data Services</h2>
-
-          <div className="flex flex-wrap gap-4">
-            {DataEngineeringServiceArray.map((item) => (
-              <SitemapItem key={item.id} label={item.text} href={item.href} />
-            ))}
-          </div>
-        </div>
-
-        <div className="w-full mb-20">
-          <h2 className="mb-8 text-3xl font-semibold">AI/ML Services</h2>
-
-          <div className="flex flex-wrap gap-4">
-            {AiMlServicesDataArray.map((item) => (
-              <SitemapItem key={item.id} label={item.text} href={item.href} />
-            ))}
-          </div>
-        </div>
-        <div className="w-full mb-20">
-          <h2 className="mb-8 text-3xl font-semibold">Hire</h2>
-
-          <div className="flex flex-wrap gap-4">
-            {HirePageArray.map((item) => (
-              <SitemapItem key={item.id} label={item.text} href={item.href} />
-            ))}
-          </div>
-        </div>
-      </div>
-      <div className="w-full">
-        <Footer />
-      </div>
+      </main>
+      <Footer />
     </div>
   );
 }

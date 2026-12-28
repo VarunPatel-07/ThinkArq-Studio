@@ -3,7 +3,6 @@ import Link from "next/link";
 import { HiArrowRight } from "react-icons/hi";
 import { TfiLinkedin } from "react-icons/tfi";
 import { OurTeamIntroSection } from "@/app/Constant/OurTeamIntro";
-import { SectionLabel } from "./HomeDisciplines";
 import HeroSpotlight from "./HeroSpotlight";
 import Reveal from "./Reveal";
 
@@ -22,10 +21,9 @@ function HomeTeam() {
     <section className="home-wrap py-24 md:py-32 lg:py-40" aria-labelledby="home-team-title">
       <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-end">
         <Reveal className="lg:col-span-7">
-          <SectionLabel index="03" label="Team" />
           <h2
             id="home-team-title"
-            className="mt-6 font-space-grotesk font-bold tracking-[-0.04em] leading-[0.95] text-[clamp(2.5rem,6vw,5rem)] text-[#191A23]">
+            className="font-space-grotesk font-bold tracking-[-0.04em] leading-[0.95] text-[clamp(2.5rem,6vw,5rem)] text-[#191A23]">
             The mind behind the work.
           </h2>
         </Reveal>

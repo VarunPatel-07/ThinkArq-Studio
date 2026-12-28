@@ -5,16 +5,7 @@ import { DataEngineeringServiceArray } from "@/app/Constant/Services/DataEnginee
 import { DigitalMarketingServices } from "@/app/Constant/Services/DigitalMarketingServices";
 import { ServicesArrayInterface } from "@/app/interface/interface";
 import Reveal from "./Reveal";
-
-const cx = (...parts: (string | false | undefined)[]) => parts.filter(Boolean).join(" ");
-
-/** "Ai Ml Development Services" -> "AI ML Development Services" */
-const prettify = (label: string) =>
-  label
-    .trim()
-    .replace(/\bAi\b/g, "AI")
-    .replace(/\bMl\b/g, "ML")
-    .replace(/\bUI-UX\b/g, "UI/UX");
+import { cx, prettify } from "@/app/Helper/ui";
 
 type Discipline = {
   index: string;
@@ -69,29 +60,14 @@ const THEMES = {
   },
 };
 
-function SectionLabel({ index, label, dark = false }: { index: string; label: string; dark?: boolean }) {
-  return (
-    <p
-      className={cx(
-        "font-space-grotesk text-xs md:text-sm uppercase tracking-[0.2em] flex items-center gap-3",
-        dark ? "text-white/50" : "text-[#191A23]/50"
-      )}>
-      <span className={dark ? "text-[#B9FF66]" : "text-[#191A23]"}>({index})</span>
-      <span className={cx("h-px w-10", dark ? "bg-white/30" : "bg-[#191A23]/30")} />
-      {label}
-    </p>
-  );
-}
-
 function HomeDisciplines() {
   return (
     <section className="home-wrap py-24 md:py-32 lg:py-40" aria-labelledby="home-services-title">
       <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-end">
         <Reveal className="lg:col-span-7">
-          <SectionLabel index="01" label="Services" />
           <h2
             id="home-services-title"
-            className="mt-6 font-space-grotesk font-bold tracking-[-0.04em] leading-[0.95] text-[clamp(2.5rem,6vw,5rem)] text-[#191A23]">
+            className="font-space-grotesk font-bold tracking-[-0.04em] leading-[0.95] text-[clamp(2.5rem,6vw,5rem)] text-[#191A23]">
             Three disciplines.
             <br />
             <span className="relative inline-block isolate">
@@ -183,5 +159,4 @@ function HomeDisciplines() {
   );
 }
 
-export { SectionLabel };
 export default HomeDisciplines;

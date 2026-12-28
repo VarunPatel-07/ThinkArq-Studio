@@ -1,7 +1,4 @@
-"use client";
-import React from "react";
-import CommanSectionHeader from "./Common/CommanSectionHeader";
-import { classNames } from "../Helper/Helper";
+import Reveal from "./Home/Reveal";
 
 function HowWeWork({
   data,
@@ -16,37 +13,53 @@ function HowWeWork({
   comanSectionDescription: string;
 }) {
   return (
-    <div className="think-arq-container">
-      <div className="w-full h-full">
-        <CommanSectionHeader title={comanSectionTitle} description={comanSectionDescription} />
-      </div>
-      <div className="grid grid-cols-1 gap-10 pt-16 w-full">
-        {data?.map((item, index) => (
-          <div
-            key={index + 1}
-            className={classNames(
-              "overflow-hidden rounded-[15px] md:rounded-[30px] lg:rounded-[45px] border border-b-8 border-[#191A23] transition-all duration-300 md:px-8",
-              {}
-            )}>
-            <div className="px-5 py-8 w-full flex flex-col md:flex-row items-start justify-start md:items-center gap-3 md:gap-6">
-              <div className="w-fit">
-                <span className="text-4xl lg:text-5xl font-space-grotesk font-black">
-                  {index + 1 > 9 ? index + 1 : `0${index + 1}`}
-                </span>
-              </div>
-              <div className="flex flex-col items-start justify-start gap-2">
-                <h3 className="font-space-grotesk text-lg md:text-xl lg:text-2xl font-bold">{item?.title}</h3>
-                <p
-                  className={`font-space-grotesk text-sm lg:text-lg ${
-                    item?.title !== "" ? "text-gray-500" : "text-gray-900 font-medium"
-                  }`}
-                  dangerouslySetInnerHTML={{ __html: item?.description }}></p>
-              </div>
-            </div>
+    <section className="home-wrap">
+      <div className="grid lg:grid-cols-12 gap-12 lg:gap-12">
+        <div className="lg:col-span-5">
+          <div className="lg:sticky lg:top-32">
+            <Reveal>
+              <h2 className="font-space-grotesk font-bold tracking-[-0.04em] leading-[0.98] text-balance text-[clamp(2.25rem,4.5vw,4rem)] text-[#191A23]">
+                {comanSectionTitle}
+              </h2>
+              {comanSectionDescription ? (
+                <p className="mt-6 max-w-md font-space-grotesk text-base md:text-lg leading-relaxed text-[#191A23]/65">
+                  {comanSectionDescription}
+                </p>
+              ) : null}
+            </Reveal>
           </div>
-        ))}
+        </div>
+
+        <ol className="lg:col-span-7">
+          {data?.map((item, index) => (
+            <li key={index} className="border-t border-[#191A23]/10 last:border-b">
+              <Reveal className="grid grid-cols-[3.5rem_1fr] md:grid-cols-[6rem_1fr] gap-5 md:gap-8 py-8 md:py-10">
+                <span
+                  className="home-step-num-light font-space-grotesk font-bold tracking-[-0.05em] leading-none tabular-nums text-4xl md:text-6xl text-[#191A23]/15"
+                  aria-hidden="true">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                <div>
+                  {item?.title ? (
+                    <h3 className="font-space-grotesk text-xl md:text-2xl font-semibold tracking-[-0.02em] text-[#191A23]">
+                      {item.title}
+                    </h3>
+                  ) : null}
+                  <p
+                    className={
+                      item?.title
+                        ? "mt-3 font-space-grotesk text-[15px] md:text-base leading-relaxed text-[#191A23]/60"
+                        : "font-space-grotesk text-base md:text-lg leading-relaxed text-[#191A23]/80"
+                    }
+                    dangerouslySetInnerHTML={{ __html: item?.description }}
+                  />
+                </div>
+              </Reveal>
+            </li>
+          ))}
+        </ol>
       </div>
-    </div>
+    </section>
   );
 }
 

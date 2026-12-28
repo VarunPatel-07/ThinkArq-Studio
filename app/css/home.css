@@ -1,17 +1,19 @@
 /* ==========================================================================
-   Home page redesign — scoped under .home
+   Site design system (started on the home page, now global)
    Motion rules: transform/opacity only, strong ease-out for entrances,
    linear for constant motion, hover gated to fine pointers,
    reduced-motion keeps fades and drops movement.
    ========================================================================== */
 
-.home {
+.home,
+:root {
   --ink: #191a23;
   --ink-deep: #0e0f15;
   --lime: #b9ff66;
   --paper: #f3f3f3;
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
 }
 
 /* Same widths as .think-arq-container, but only sets horizontal padding,
@@ -198,6 +200,8 @@
 
 /* ---------- Service rows ---------- */
 .home-row-arrow {
+  display: block;
+  transform-origin: 50% 50%;
   transition: transform 300ms var(--ease-out);
 }
 .home-row-label {
@@ -226,6 +230,51 @@
   transition: transform 500ms var(--ease-out);
 }
 
+/* ---------- Light-surface step numbers (inner pages) ---------- */
+@supports (animation-timeline: view()) {
+  .home-step-num-light {
+    animation: home-step-ink linear both;
+    animation-timeline: view();
+    animation-range: entry 60% cover 45%;
+  }
+  @keyframes home-step-ink {
+    from {
+      color: rgb(25 26 35 / 0.12);
+    }
+    to {
+      color: var(--ink);
+    }
+  }
+}
+
+/* ---------- Service cards: invert on hover ---------- */
+.svc-card {
+  transition:
+    background-color 300ms ease,
+    color 300ms ease,
+    transform 160ms var(--ease-out);
+}
+.svc-card:active {
+  transform: scale(0.985);
+}
+.svc-card .svc-muted {
+  transition: color 300ms ease;
+}
+.svc-card .svc-arrow {
+  transition:
+    transform 300ms var(--ease-out),
+    background-color 300ms ease,
+    color 300ms ease;
+}
+.svc-card .svc-art {
+  transition: transform 500ms var(--ease-out);
+}
+
+/* ---------- Generic card lift ---------- */
+.home-lift {
+  transition: transform 300ms var(--ease-out);
+}
+
 /* ---------- Hover (fine pointers only) ---------- */
 @media (hover: hover) and (pointer: fine) {
   .home-orbit:hover .home-orbit-core {
@@ -234,8 +283,9 @@
   .home-orbit:hover .home-orbit-core svg {
     transform: rotate(-45deg);
   }
+  /* Rotate in place only, so the arrow stays centred in its circle. */
   .home-row:hover .home-row-arrow {
-    transform: translateX(4px) rotate(-45deg);
+    transform: rotate(-45deg);
   }
   .home-row:hover .home-row-label {
     transform: translateX(6px);
@@ -248,6 +298,24 @@
   }
   .home-btn:hover .home-btn-arrow {
     transform: rotate(-45deg);
+  }
+  .svc-card:hover {
+    background-color: var(--ink);
+    color: #fff;
+  }
+  .svc-card:hover .svc-muted {
+    color: rgb(255 255 255 / 0.5);
+  }
+  .svc-card:hover .svc-arrow {
+    background-color: var(--lime);
+    color: var(--ink);
+    transform: rotate(-45deg);
+  }
+  .svc-card:hover .svc-art {
+    transform: scale(1.04) rotate(-2deg);
+  }
+  .home-lift:hover {
+    transform: translateY(-4px);
   }
 }
 
@@ -265,6 +333,11 @@
   .home-reveal[data-visible="true"] {
     transform: none;
     transition: opacity 400ms ease;
+  }
+  .svc-card:hover .svc-art,
+  .svc-card:active,
+  .home-lift:hover {
+    transform: none;
   }
   .home-orbit-text,
   .home-marquee-track,

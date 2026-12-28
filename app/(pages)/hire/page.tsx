@@ -1,10 +1,11 @@
 import Footer from "@/app/Components/Footer";
 import Navbar from "@/app/Components/Navbar/Navbar";
 import OurServices from "@/app/Components/OurServices";
+import PageHeader from "@/app/Components/Common/PageHeader";
 import ThinkArqContactForm from "@/app/Components/ThinkArqContactForm";
 import { HirePageArray } from "@/app/Constant/HirePagesArray";
 import { Metadata } from "next";
-import { Suspense, useMemo } from "react";
+import { Suspense } from "react";
 
 const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL;
 
@@ -31,30 +32,29 @@ export const metadata: Metadata = {
   },
 };
 function page() {
-  const HirePageOptions = useMemo(() => {
-    return [...HirePageArray];
-  }, [HirePageArray]);
   return (
-    <div className="w-full h-full">
+    <div className="w-full h-full overflow-x-clip">
       <Navbar />
-      <div className="pt-25 xl:pt-35">
-        <div className="think-arq-container h-full">
-          <OurServices
-            ServicesData={HirePageOptions}
-            description="At Think Arq, we craft meaningful digital experiences through UI/UX design, web and software development, AI-powered systems, data intelligence, and growth-driven marketing — building smarter brands for the connected world."
-          />
+      <main className="pt-[88px]">
+        <PageHeader
+          crumbs={[{ label: "Hire" }]}
+          title={
+            <>
+              Hire talent that <span className="text-[#B9FF66]">ships.</span>
+            </>
+          }
+          description="Hire expert developers, designers, and digital specialists from Think Arq to build scalable, high-performance web and mobile solutions."
+        />
+        <div className="home-wrap pt-16 md:pt-24">
+          <OurServices hideHeader ServicesData={HirePageArray} />
         </div>
-      </div>
-      <div className="pt-10 lg:pt-12 xl:pt-24">
-        <div className="think-arq-container">
+        <div className="home-wrap pt-20 md:pt-28 lg:pt-32">
           <Suspense>
             <ThinkArqContactForm />
           </Suspense>
         </div>
-      </div>
-      <div className="w-full">
-        <Footer />
-      </div>
+      </main>
+      <Footer />
     </div>
   );
 }

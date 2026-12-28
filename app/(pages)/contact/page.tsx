@@ -41,19 +41,14 @@ export const metadata: Metadata = {
 
 export default function Home() {
   return (
-    <div className="w-full h-full">
+    <div className="w-full h-full overflow-x-clip">
       <Navbar />
-
-      <div className="pt-[110px]">
-        <div className="think-arq-container">
-          <Suspense>
-            <ThinkArqContactForm />
-          </Suspense>
-        </div>
-      </div>
-      <div className="w-full">
-        <Footer />
-      </div>
+      <main className="home-wrap pt-[136px] md:pt-[160px]">
+        <Suspense>
+          <ThinkArqContactForm />
+        </Suspense>
+      </main>
+      <Footer />
     </div>
   );
 }

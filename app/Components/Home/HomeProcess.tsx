@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { HiArrowRight } from "react-icons/hi";
 import { WorkingProcessArray } from "@/app/Constant/WorkingProcessArray";
-import { SectionLabel } from "./HomeDisciplines";
 import Reveal from "./Reveal";
 
 function HomeProcess() {
@@ -15,10 +14,9 @@ function HomeProcess() {
           <div className="lg:col-span-5">
             <div className="lg:sticky lg:top-32">
               <Reveal>
-                <SectionLabel index="02" label="Process" dark />
                 <h2
                   id="home-process-title"
-                  className="mt-6 font-space-grotesk font-bold tracking-[-0.04em] leading-[0.95] text-[clamp(2.5rem,5vw,4.5rem)]">
+                  className="font-space-grotesk font-bold tracking-[-0.04em] leading-[0.95] text-[clamp(2.5rem,5vw,4.5rem)]">
                   From first call to <span className="text-[#B9FF66]">measurable impact.</span>
                 </h2>
                 <p className="mt-6 font-space-grotesk text-base md:text-lg leading-relaxed text-white/60 max-w-md">

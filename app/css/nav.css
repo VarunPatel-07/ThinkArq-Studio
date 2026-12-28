@@ -1,0 +1,200 @@
+/* ==========================================================================
+   Navbar
+   - Panels: 200ms strong ease-out in, 140ms out, origin at the top edge.
+   - Moving between open menus is instant (no re-animation), like tooltips.
+   - Hover pill only on fine pointers; first appearance fades in place,
+     later hovers slide.
+   ========================================================================== */
+
+.nav-shell {
+  transition:
+    background-color 300ms ease,
+    box-shadow 300ms ease,
+    border-color 300ms ease;
+}
+.nav-shell[data-scrolled="true"],
+.nav-shell[data-open="true"] {
+  background-color: rgb(255 255 255 / 0.92);
+  border-color: rgb(25 26 35 / 0.08);
+  box-shadow:
+    0 1px 2px rgb(25 26 35 / 0.04),
+    0 12px 32px -12px rgb(25 26 35 / 0.18);
+}
+
+/* ---------- Hover pill ---------- */
+.nav-pill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  border-radius: 9999px;
+  background: rgb(25 26 35 / 0.06);
+  pointer-events: none;
+  opacity: 0;
+  transition:
+    opacity 150ms ease,
+    transform 260ms var(--ease-out),
+    width 260ms var(--ease-out);
+}
+.nav-pill[data-visible="true"] {
+  opacity: 1;
+}
+.nav-pill[data-instant="true"] {
+  transition: opacity 150ms ease;
+}
+
+.nav-chevron {
+  transition: transform 200ms var(--ease-out);
+}
+[aria-expanded="true"] > .nav-chevron {
+  transform: rotate(180deg);
+}
+
+/* ---------- Desktop panels ---------- */
+.nav-panel {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-6px) scale(0.98);
+  transform-origin: top center;
+  pointer-events: none;
+  transition:
+    opacity 140ms ease,
+    transform 140ms var(--ease-out),
+    visibility 0s linear 140ms;
+}
+.nav-panel[data-open="true"] {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  pointer-events: auto;
+  transition:
+    opacity 180ms ease,
+    transform 220ms var(--ease-out),
+    visibility 0s;
+}
+.nav-panel[data-instant="true"] {
+  transition: none;
+}
+
+/* Items inside the panel arrive just after the panel, short stagger. */
+.nav-panel .nav-panel-item {
+  opacity: 0;
+  transform: translateY(4px);
+  transition:
+    opacity 200ms ease,
+    transform 260ms var(--ease-out);
+}
+.nav-panel[data-open="true"] .nav-panel-item {
+  opacity: 1;
+  transform: none;
+  transition-delay: var(--d, 0ms);
+}
+.nav-panel[data-instant="true"] .nav-panel-item {
+  transition: none;
+}
+
+.nav-link-arrow {
+  opacity: 0;
+  transform: translateX(-4px);
+  transition:
+    opacity 150ms ease,
+    transform 200ms var(--ease-out);
+}
+.nav-menu-link:focus-visible .nav-link-arrow {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------- Hamburger ---------- */
+.nav-burger .nav-burger-line {
+  transition: transform 300ms var(--ease-out);
+}
+.nav-burger[aria-expanded="true"] .nav-burger-line:first-child {
+  transform: translateY(3.5px) rotate(45deg);
+}
+.nav-burger[aria-expanded="true"] .nav-burger-line:last-child {
+  transform: translateY(-3.5px) rotate(-45deg);
+}
+
+/* ---------- Mobile sheet ---------- */
+.nav-sheet {
+  transform: translateY(-100%);
+  visibility: hidden;
+  transition:
+    transform 380ms var(--ease-drawer),
+    visibility 0s linear 380ms;
+}
+.nav-sheet[data-open="true"] {
+  transform: none;
+  visibility: visible;
+  transition:
+    transform 480ms var(--ease-drawer),
+    visibility 0s;
+}
+.nav-sheet .nav-sheet-item {
+  opacity: 0;
+  transform: translateY(12px);
+  transition:
+    opacity 200ms ease,
+    transform 200ms var(--ease-out);
+}
+.nav-sheet[data-open="true"] .nav-sheet-item {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 400ms ease,
+    transform 500ms var(--ease-out);
+  transition-delay: var(--d, 0ms);
+}
+
+/* Accordion: grid-rows trick, no measuring */
+.nav-acc {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 300ms var(--ease-out);
+}
+.nav-acc[data-open="true"] {
+  grid-template-rows: 1fr;
+}
+.nav-acc > div {
+  overflow: hidden;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .nav-menu-link:hover .nav-link-arrow {
+    opacity: 1;
+    transform: none;
+  }
+  .nav-feature:hover .nav-feature-arrow {
+    transform: rotate(-45deg);
+  }
+}
+.nav-feature-arrow {
+  transition: transform 300ms var(--ease-out);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-panel,
+  .nav-panel[data-open="true"],
+  .nav-panel .nav-panel-item,
+  .nav-sheet .nav-sheet-item {
+    transform: none !important;
+  }
+  .nav-sheet,
+  .nav-sheet[data-open="true"] {
+    transform: none;
+    opacity: 0;
+    transition:
+      opacity 200ms ease,
+      visibility 0s linear 200ms;
+  }
+  .nav-sheet[data-open="true"] {
+    opacity: 1;
+    transition:
+      opacity 200ms ease,
+      visibility 0s;
+  }
+  .nav-pill {
+    transition: opacity 150ms ease;
+  }
+}

@@ -8,7 +8,6 @@ import HomeDisciplines from "./Components/Home/HomeDisciplines";
 import HomeStatement from "./Components/Home/HomeStatement";
 import HomeProcess from "./Components/Home/HomeProcess";
 import HomeTeam from "./Components/Home/HomeTeam";
-import "./css/home.css";
 
 // Lazy load the heavy, below-fold pieces
 const ThinkArqContactForm = dynamic(() => import("./Components/ThinkArqContactForm"));
