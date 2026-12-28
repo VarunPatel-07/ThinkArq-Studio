@@ -4,7 +4,7 @@ import ThinkArqContactForm from "@/app/Components/ThinkArqContactForm";
 import { Metadata } from "next";
 import { Suspense } from "react";
 
-const BASE_URL = "https://www.thinkarq.com";
+const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL;
 
 export const metadata: Metadata = {
   title: "Contact Think Arq | Get a Free Project Consultation",
@@ -41,19 +41,14 @@ export const metadata: Metadata = {
 
 export default function Home() {
   return (
-    <div className="w-full h-full">
+    <div className="w-full h-full overflow-x-clip">
       <Navbar />
-
-      <div className="pt-[110px]">
-        <div className="think-arq-container">
-          <Suspense>
-            <ThinkArqContactForm />
-          </Suspense>
-        </div>
-      </div>
-      <div className="w-full">
-        <Footer />
-      </div>
+      <main className="home-wrap pt-[136px] md:pt-[160px]">
+        <Suspense>
+          <ThinkArqContactForm />
+        </Suspense>
+      </main>
+      <Footer />
     </div>
   );
 }
