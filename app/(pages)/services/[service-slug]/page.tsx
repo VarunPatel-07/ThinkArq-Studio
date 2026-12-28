@@ -165,25 +165,25 @@ export default async function Page({
   if (!data) return <NotFound />;
 
   return (
-    <div className="w-full h-full">
+    <div className="w-full h-full overflow-x-clip">
       <ServicePageJsonLd data={data} />
       <Navbar />
-      <div className="pt-[90px]">
+      <div className="pt-[88px]">
         <CommanHeroSection
           heroImage={data?.lottieIcon}
           title={data?.services_title}
           descriptions={data?.services_description}
         />
       </div>
-      <div className="pt-10 lg:pt-12 xl:pt-24">
+      <div className="pt-20 md:pt-28 lg:pt-32">
         <HowWeWork
           data={data?.how_we_work}
           comanSectionTitle={data?.how_we_work_title}
           comanSectionDescription={data?.how_we_work_description}
         />
       </div>
-      <div className="pt-10 lg:pt-12 xl:pt-24">
-        <div className="think-arq-container h-full">
+      <div className="pt-20 md:pt-28 lg:pt-32">
+        <div className="home-wrap h-full">
           <OurServices
             title={data?.other_service_title}
             description={data?.other_service_description}
@@ -192,14 +192,14 @@ export default async function Page({
         </div>
       </div>
       {data?.whyChooseUs !== null && (
-        <div className="pt-10 lg:pt-12 xl:pt-24">
-          <div className="think-arq-container h-full">
+        <div className="pt-20 md:pt-28 lg:pt-32">
+          <div className="home-wrap h-full">
             <WhyChooseUs props={data?.whyChooseUs} />
           </div>
         </div>
       )}
-      <div className="pt-10 lg:pt-12 xl:pt-24">
-        <div className="think-arq-container h-full">
+      <div className="pt-20 md:pt-28 lg:pt-32">
+        <div className="home-wrap h-full">
           <LetsConnect data={data?.lets_connect} service_id={data?.id} />
         </div>
       </div>

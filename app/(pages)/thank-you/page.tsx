@@ -5,17 +5,15 @@ import { Suspense } from "react";
 
 function page() {
   return (
-    <div className="w-full h-full">
+    <div className="w-full h-full overflow-x-clip">
       <Navbar />
 
-      <div className="w-full overflow-hidden">
+      <main className="pt-[88px]">
         <Suspense fallback={null}>
           <ThankYouPageHelper />
         </Suspense>
-      </div>
-      <div className="w-full">
-        <Footer />
-      </div>
+      </main>
+      <Footer />
     </div>
   );
 }

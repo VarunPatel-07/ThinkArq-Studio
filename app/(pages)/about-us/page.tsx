@@ -3,7 +3,7 @@ import Footer from "@/app/Components/Footer";
 import Navbar from "@/app/Components/Navbar/Navbar";
 import OurCoreValue from "@/app/Components/OurCoreValue";
 import OurImpact from "@/app/Components/OurImpact";
-import OurTeamIntro from "@/app/Components/OurTeamIntro";
+import HomeTeam from "@/app/Components/Home/HomeTeam";
 import { Metadata } from "next";
 
 const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL;
@@ -43,29 +43,23 @@ export const metadata: Metadata = {
 
 function page() {
   return (
-    <div className="w-full h-full">
+    <div className="w-full h-full overflow-x-clip">
       <Navbar />
-      <div className="pt-[90px]">
+      <main className="pt-[88px]">
         <CommanHeroSection
           heroImage="/Lottie/together-for-success.lottie"
           title="At Think Arq, we architect ideas into reality."
           descriptions="Whether it’s a sleek web app, a smart AI solution, or a bold marketing campaign — we design, develop, and deliver digital products that leave an impression. We think ahead, code with precision, and market with purpose."
         />
-      </div>
-      <div className="py-10 lg:py-12 xl:py-24">
-        <OurImpact />
-      </div>
-      <div className="pb-10 lg:pb-12 xl:pb-24">
-        <OurCoreValue />
-      </div>
-      <div className="py-10 lg:py-12 xl:py-24">
-        <div className="think-arq-container">
-          <OurTeamIntro />
+        <div className="pt-20 md:pt-28 lg:pt-36">
+          <OurImpact />
         </div>
-      </div>
-      <div className="w-full">
-        <Footer />
-      </div>
+        <div className="pt-20 md:pt-28 lg:pt-36">
+          <OurCoreValue />
+        </div>
+        <HomeTeam />
+      </main>
+      <Footer />
     </div>
   );
 }

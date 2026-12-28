@@ -1,6 +1,7 @@
 import Footer from "@/app/Components/Footer";
 import Navbar from "@/app/Components/Navbar/Navbar";
 import OurServices from "@/app/Components/OurServices";
+import PageHeader from "@/app/Components/Common/PageHeader";
 import { AiMlServicesDataArray } from "@/app/Constant/Services/Ai-Ml-Services";
 import { DataEngineeringServiceArray } from "@/app/Constant/Services/DataEngineeringService";
 import { DigitalMarketingServices } from "@/app/Constant/Services/DigitalMarketingServices";
@@ -66,20 +67,23 @@ function ServicesJsonLd() {
 
 export default function ServicesPage() {
   return (
-    <div className="w-full h-full">
+    <div className="w-full h-full overflow-x-clip">
       <ServicesJsonLd />
       <Navbar />
-      <div className="pt-[90px]">
-        <div className="py-10 lg:py-16 xl:py-24">
-          <div className="think-arq-container">
-            <OurServices
-              title="Our Services"
-              description="At Think Arq, we craft meaningful digital experiences through UI/UX design, web and software development, AI-powered systems, data intelligence, and growth-driven marketing — building smarter brands for the connected world."
-              ServicesData={AllServices}
-            />
-          </div>
+      <main className="pt-[88px]">
+        <PageHeader
+          crumbs={[{ label: "Services" }]}
+          title={
+            <>
+              Everything we <span className="text-[#B9FF66]">build.</span>
+            </>
+          }
+          description="At Think Arq, we craft meaningful digital experiences through UI/UX design, web and software development, AI-powered systems, data intelligence, and growth-driven marketing — building smarter brands for the connected world."
+        />
+        <div className="home-wrap pt-16 md:pt-24">
+          <OurServices hideHeader ServicesData={AllServices} />
         </div>
-      </div>
+      </main>
       <Footer />
     </div>
   );
