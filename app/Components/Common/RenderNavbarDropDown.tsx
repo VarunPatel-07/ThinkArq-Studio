@@ -1,7 +1,7 @@
 "use client";
 import { classNames } from "@/app/Helper/Helper";
-import { RenderLinkDropDownInterface } from "@/app/interface/interface";
 import { useIsTouch } from "@/app/Helper/useIsTouch";
+import { RenderLinkDropDownInterface } from "@/app/interface/interface";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import React, { useCallback, useEffect, useRef } from "react";
@@ -44,6 +44,7 @@ function RenderNavbarDropDown(props: RenderLinkDropDownInterface) {
     };
   }, [isDropDownOpen]);
 
+
   // Cleanup timeouts on unmount
   useEffect(() => {
     return () => {
@@ -70,17 +71,14 @@ function RenderNavbarDropDown(props: RenderLinkDropDownInterface) {
   }, [isTouch]);
 
   // Keyboard handler
-  const handleKeyDown = useCallback(
-    (e: React.KeyboardEvent) => {
-      if (e.key === "Escape") {
-        setIsDropDownOpen(false);
-      } else if (e.key === "Enter" || e.key === " ") {
-        e.preventDefault();
-        setIsDropDownOpen((prev) => !prev);
-      }
-    },
-    []
-  );
+  const handleKeyDown = useCallback((e: React.KeyboardEvent) => {
+    if (e.key === "Escape") {
+      setIsDropDownOpen(false);
+    } else if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      setIsDropDownOpen((prev) => !prev);
+    }
+  }, []);
 
   // Focus management — keep open while focus is within the dropdown
   const handleFocusIn = useCallback(() => {
@@ -120,9 +118,12 @@ function RenderNavbarDropDown(props: RenderLinkDropDownInterface) {
                 "w-3 h-3 flex items-center justify-center min-w-2.5 min-h-2.5 transition-transform duration-200 mt-1",
                 {
                   "rotate-180 ": isDropDownOpen,
-                }
+                },
               )}>
-              <FaChevronDown className="w-2.5 h-2.5 flex items-center justify-center min-w-3 min-h-3" aria-hidden="true" />
+              <FaChevronDown
+                className="w-2.5 h-2.5 flex items-center justify-center min-w-3 min-h-3"
+                aria-hidden="true"
+              />
             </span>
           </span>
         </button>
@@ -147,7 +148,7 @@ function RenderNavbarDropDown(props: RenderLinkDropDownInterface) {
 
               // Position to the left for nested dropdowns
               "md:right-full md:top-0 md:mt-0 md:translate-x-0 md:mr-1 bg-amber-200": isParentOpen,
-            }
+            },
           )}>
           {link.dropDown.map((item, index) => {
             if (item?.dropDown?.length > 0) {
@@ -170,14 +171,17 @@ function RenderNavbarDropDown(props: RenderLinkDropDownInterface) {
                   role="menuitem"
                   className={classNames(
                     "px-5 py-2 pb-3.5 text-sm md:text-lg font-medium text-gray-900 hover:bg-gray-100 font-space-grotesk flex items-center justify-between gap-4 w-full min-w-[250px] rounded-sm",
-                    { "bg-(--highlight-color)": pathname === item?.href }
+                    { "bg-(--highlight-color)": pathname === item?.href },
                   )}
                   style={{
                     borderBottom: index === link.dropDown.length - 1 ? "none" : "1px solid #eee",
                   }}
                   onClick={() => setIsDropDownOpen(false)}>
                   <span className="md:text-nowrap grow flex">{item.label}</span>
-                  <HiArrowNarrowUp className="w-5 h-5 min-w-5 min-h-5 self-center rotate-45 group-hover:rotate-90 transition-transform duration-500 group-hover:text-orange-500" aria-hidden="true" />
+                  <HiArrowNarrowUp
+                    className="w-5 h-5 min-w-5 min-h-5 self-center rotate-45 group-hover:rotate-90 transition-transform duration-500 group-hover:text-orange-500"
+                    aria-hidden="true"
+                  />
                 </Link>
               );
             }

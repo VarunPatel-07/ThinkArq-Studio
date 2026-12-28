@@ -2,11 +2,19 @@
   "name": "my-app",
   "version": "0.1.0",
   "private": true,
+  "packageManager": "pnpm@10.2.1",
+  "engines": {
+    "node": ">=20.9.0",
+    "pnpm": ">=10.0.0",
+    "npm": "please-use-pnpm",
+    "yarn": "please-use-pnpm"
+  },
   "scripts": {
-    "dev": "next dev --turbopack",
-    "build": "next build --turbopack",
-    "start": "next start",
-    "lint": "eslint",
+    "preinstall": "npx only-allow pnpm",
+    "dev": "node scripts/only-pnpm.mjs && next dev --turbopack",
+    "build": "node scripts/only-pnpm.mjs && next build --turbopack",
+    "start": "node scripts/only-pnpm.mjs && next start",
+    "lint": "node scripts/only-pnpm.mjs && eslint",
     "prepare": "husky"
   },
   "dependencies": {
@@ -41,5 +49,11 @@
     "eslint-config-next": "15.5.2",
     "tailwindcss": "^4",
     "typescript": "^5"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "sharp",
+      "unrs-resolver"
+    ]
   }
 }

@@ -1,8 +1,6 @@
 "use client";
-import React from "react";
-
-import Link from "next/link";
-import LazyLottie from "./LazyLottie";
+import { HiArrowRight } from "react-icons/hi";
+import Reveal from "../Home/Reveal";
 
 function LetsConnect({
   data,
@@ -13,51 +11,39 @@ function LetsConnect({
     description: string;
     sub_title: string;
     cta_button: string;
-    lottieIcon: string;
+    lottieIcon?: string;
   };
   service_id: string;
 }) {
   return (
-    <div className="rounded-[15px] md:rounded-[30px] lg:rounded-[45px] border border-[#191A23] p-6 lg:p-12 border-b-8">
-      <div className="flex items-stretch justify-start gap-8">
-        <div className="flex flex-col items-start justify-center gap-5 md:gap-10 xl:gap-14 w-full lg:w-1/2">
-          <div className="flex flex-col gap-8 w-full">
-            <h2 className="font-space-grotesk text-xl md:text-2xl lg:text-3xl font-semibold">
-              {data?.title || "Ready To Elevate Your Side With"}
+    <Reveal>
+      <section className="relative isolate overflow-hidden rounded-[28px] md:rounded-[40px] bg-[#B9FF66] text-[#191A23]">
+        <div className="p-7 sm:p-10 md:p-14 lg:p-16">
+          <div className="max-w-3xl">
+            <h2 className="font-space-grotesk font-bold tracking-[-0.04em] leading-[0.98] text-balance text-[clamp(2.1rem,4.5vw,3.75rem)]">
+              {data?.title || "Ready to elevate your business?"}
             </h2>
-            <span className="w-full h-0.5 inline-flex bg-[#191a23]"></span>
-            {data?.description && (
+            {data?.description ? (
               <p
-                className="font-space-grotesk text-base"
-                dangerouslySetInnerHTML={{
-                  __html: data?.description,
-                }}></p>
-            )}
-          </div>
-          <div className="flex flex-col items-start justify-around gap-5 md:gap-10 w-full">
-            {data?.sub_title && (
-              <span className="font-space-grotesk text-xl font-bold text-black wrap-break-word">
-                {data?.sub_title || `Lorem ipsum dolor, sit amet consectetur adipisicing elit.`}
-              </span>
-            )}
-
+                className="mt-6 max-w-xl font-space-grotesk text-base md:text-lg leading-relaxed text-[#191A23]/70"
+                dangerouslySetInnerHTML={{ __html: data.description }}
+              />
+            ) : null}
+            {data?.sub_title ? (
+              <p className="mt-6 font-space-grotesk text-lg md:text-xl font-semibold">{data.sub_title}</p>
+            ) : null}
             <a
               href={`/contact?service-id=${service_id}`}
-              className="w-full md:w-fit font-space-grotesk text-sm pt-3 pb-3.5 px-8 text-black bg-[#B9FF66] text-start 2xl:text-center rounded-lg border-0 cursor-pointer xl:text-base">
-              {data?.cta_button || `Subscribe to news`}
+              className="home-btn home-press mt-10 font-space-grotesk inline-flex items-center gap-3 rounded-full bg-[#191A23] pl-7 pr-2 py-2 text-base md:text-lg font-semibold text-white">
+              {data?.cta_button || "Get in touch"}
+              <span className="grid place-items-center w-10 h-10 shrink-0 rounded-full bg-[#B9FF66] text-[#191A23]">
+                <HiArrowRight className="home-btn-arrow w-5 h-5" aria-hidden="true" />
+              </span>
             </a>
           </div>
         </div>
-        <div className="w-full lg:w-1/2 hidden lg:flex">
-          <LazyLottie
-            src={data?.lottieIcon || "/Lottie/lets-connect.lottie"}
-            loop
-            autoplay
-            className="w-full h-full hidden md:flex"
-          />
-        </div>
-      </div>
-    </div>
+      </section>
+    </Reveal>
   );
 }
 

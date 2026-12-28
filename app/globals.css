@@ -2,6 +2,8 @@
 
 @import "./css/variables.css";
 @import "./css/Font.css";
+@import "./css/home.css";
+@import "./css/nav.css";
 html {
   scroll-behavior: smooth;
 }

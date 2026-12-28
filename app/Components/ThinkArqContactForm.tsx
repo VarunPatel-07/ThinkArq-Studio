@@ -4,12 +4,9 @@ import React, { useContext, useEffect, useMemo, useRef, useState } from "react";
 import countryData from "@/app/data/country-info.json";
 import Input from "./Common/Input";
 import TextArea from "./Common/TextArea";
-import Image from "next/image";
-import ContactFormVector from "@/app/Assets/Images/contact-form-vector.svg";
-import BlackStarVector from "@/app/Assets/Images/black-star.svg";
-import GreenStarVector from "@/app/Assets/Images/green-star.svg";
+import { HiArrowRight } from "react-icons/hi";
 import SearchDrop from "./Common/SearchDrop";
-import CommanSectionHeader from "./Common/CommanSectionHeader";
+import { ContactUsSectionInfo } from "../Constant/CotactUsInfo";
 import { AiMlServicesDataArray } from "../Constant/Services/Ai-Ml-Services";
 import { useSearchParams } from "next/navigation";
 import { formateAndVerifyPhoneNumber, isValidEmail, verifyPhoneNumberLength } from "../Helper/Helper";
@@ -32,6 +29,12 @@ const ORBIT_API_KEY = process.env.NEXT_PUBLIC_ORBIT_API_KEY;
 const ORBIT_API_SECRETE = process.env.NEXT_PUBLIC_ORBIT_API_SECRETE;
 const ORBIT_SAY_HI_FORM_ID = process.env.NEXT_PUBLIC_ORBIT_SAY_HI_FORM_ID;
 const ORBIT_GET_QUOTE_FORM_ID = process.env.NEXT_PUBLIC_ORBIT_GET_QUOTE_FORM_ID;
+
+const NEXT_STEPS = [
+  { title: "We read your brief", text: "Someone from the team reviews what you sent — no bots, no templates." },
+  { title: "A short discovery call", text: "We dig into goals, constraints and timelines to see where we fit." },
+  { title: "A clear plan", text: "You get a scoped proposal with next steps, so you can decide with confidence." },
+];
 
 function ThinkArqContactForm() {
   const { handelNotification } = useContext(NotificationContext) as NotificationContextApiProps;
@@ -190,39 +193,72 @@ function ThinkArqContactForm() {
 
   return (
     <div className="w-full h-full" id="contact-us">
-      <CommanSectionHeader
-        title="Contact Us"
-        description="At our digital marketing agency, we offer a range of services to help businesses grow and succeed online. These services include:"
-      />
+      <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-end">
+        <div className="lg:col-span-7">
+          <h2 className="font-space-grotesk font-bold tracking-[-0.04em] leading-[0.95] text-[clamp(2.5rem,6vw,5rem)] text-[#191A23]">
+            Got a project in mind?{" "}
+            <span className="relative inline-block isolate">
+              Let’s talk.
+              <span
+                className="absolute left-0 right-0 bottom-[0.08em] -z-10 h-[0.32em] bg-[#B9FF66] rounded-sm"
+                aria-hidden="true"
+              />
+            </span>
+          </h2>
+        </div>
+        <div className="lg:col-span-5 flex flex-col gap-6">
+          <p className="font-space-grotesk text-base md:text-lg leading-relaxed text-[#191A23]/65">
+            Tell us what you’re building — AI, data, a new product or growth marketing — and we’ll get back to you
+            with next steps.
+          </p>
+          {ContactUsSectionInfo.map((info) => (
+            <a
+              key={info.id}
+              href={info.link}
+              className="group w-fit inline-flex items-center gap-3 font-space-grotesk text-base md:text-lg font-semibold text-[#191A23]">
+              <span className="text-xs font-medium uppercase tracking-[0.18em] text-[#191A23]/45">{info.label}</span>
+              <span className="border-b-2 border-[#B9FF66] transition-colors duration-200 group-hover:border-[#191A23]">
+                {info.value}
+              </span>
+            </a>
+          ))}
+        </div>
+      </div>
 
-      <div className="w-full pt-20 transition-all">
-        <div className="w-full h-full rounded-t-[15px] md:rounded-t-[30px] lg:rounded-t-[45px] bg-[#F3F3F3] overflow-hidden relative">
-          <form onSubmit={handleSubmit} className="w-full h-full p-7 md:py-16 md:px-24 transition-all relative z-10">
-            <div className="w-full lg:max-w-[600px] transition-all">
-              {/* Radio Buttons */}
-              <div className="flex items-center justify-start gap-10 mb-10">
-                <button
-                  type="button"
-                  className="flex items-center justify-start gap-3"
-                  onClick={() => setFormType("contact")}>
-                  <span className="min-w-7 min-h-7 max-w-7 max-h-7 rounded-full border border-black flex items-center justify-center">
-                    {formType === "contact" && (
-                      <span className="min-w-4 min-h-4 max-w-4 max-h-4 bg-[#B9FF66] rounded-full transition-all"></span>
-                    )}
-                  </span>
-                  <span className="font-space-grotesk text-lg font-medium">Say Hi</span>
-                </button>
-                <button
-                  type="button"
-                  className="flex items-center justify-start gap-3"
-                  onClick={() => setFormType("quote")}>
-                  <span className="min-w-7 min-h-7 max-w-7 max-h-7 rounded-full border border-black flex items-center justify-center">
-                    {formType === "quote" && (
-                      <span className="min-w-4 min-h-4 max-w-4 max-h-4 bg-[#B9FF66] rounded-full transition-all"></span>
-                    )}
-                  </span>
-                  <span className="font-space-grotesk text-lg font-medium">Get a Quote</span>
-                </button>
+      <div className="w-full pt-12 md:pt-16">
+        <div className="grid lg:grid-cols-12 gap-3 md:gap-4">
+          <form
+            onSubmit={handleSubmit}
+            className="lg:col-span-8 rounded-[28px] md:rounded-[40px] bg-[#F3F3F3] p-6 sm:p-10 md:p-14">
+            <div className="w-full">
+              {/* Form type */}
+              <div
+                role="radiogroup"
+                aria-label="What do you need?"
+                className="relative mb-10 grid w-full max-w-sm grid-cols-2 rounded-full bg-white p-1.5">
+                <span
+                  className="absolute inset-y-1.5 left-1.5 w-[calc(50%-6px)] rounded-full bg-[#191A23] transition-transform duration-300 ease-[cubic-bezier(0.23,1,0.32,1)]"
+                  style={{ transform: formType === "quote" ? "translateX(100%)" : "none" }}
+                  aria-hidden="true"
+                />
+                {(
+                  [
+                    { id: "contact", label: "Say Hi" },
+                    { id: "quote", label: "Get a Quote" },
+                  ] as const
+                ).map((opt) => (
+                  <button
+                    key={opt.id}
+                    type="button"
+                    role="radio"
+                    aria-checked={formType === opt.id}
+                    onClick={() => setFormType(opt.id)}
+                    className={`relative z-10 rounded-full py-3 font-space-grotesk text-base font-semibold transition-colors duration-200 cursor-pointer ${
+                      formType === opt.id ? "text-white" : "text-[#191A23]/60 hover:text-[#191A23]"
+                    }`}>
+                    {opt.label}
+                  </button>
+                ))}
               </div>
 
               {/* Inputs */}
@@ -325,40 +361,52 @@ function ThinkArqContactForm() {
 
                 <button
                   type="submit"
-                  className="font-space-grotesk text-xl pt-2.5 pb-3 px-8 text-white bg-[#191A23] rounded-lg border-0 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
+                  className="home-btn home-press w-fit font-space-grotesk inline-flex items-center gap-3 rounded-full bg-[#191A23] pl-7 pr-2 py-2 text-base md:text-lg font-semibold text-white cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
                   disabled={loading}>
-                  {loading ? "Sending..." : "Send Message"}
+                  {loading ? "Sending…" : "Send message"}
+                  <span className="grid place-items-center w-10 h-10 rounded-full bg-[#B9FF66] text-[#191A23]">
+                    <HiArrowRight className="home-btn-arrow w-5 h-5" aria-hidden="true" />
+                  </span>
                 </button>
               </div>
             </div>
           </form>
 
-          {/* Right Side Vector */}
-          <div className="min-w-[550px] min-h-[550px] max-w-[550px] max-h-[500px] absolute -right-1/5 top-1/2 -translate-y-1/2 hidden lg:block">
-            <div className="w-full h-full relative">
-              <Image
-                src={ContactFormVector}
-                alt="Contact Form Vector"
-                width={550}
-                height={550}
-                className="animate-spin [animation-duration:30s] w-full h-full"
-              />
-              <Image
-                src={BlackStarVector}
-                alt="Black Star Vector"
-                width={150}
-                height={150}
-                className="absolute top-1/2 left-0 -translate-y-1/2 animate-bounce [animation-duration:3s]"
-              />
-              <Image
-                src={GreenStarVector}
-                alt="Green Star Vector"
-                width={90}
-                height={90}
-                className="absolute bottom-0 -left-7 animate-bounce [animation-duration:2s]"
-              />
+          {/* What happens next */}
+          <aside className="lg:col-span-4 relative isolate overflow-hidden rounded-[28px] md:rounded-[40px] bg-[#0E0F15] p-7 sm:p-10 text-white flex flex-col">
+            <div className="home-hero-grid absolute inset-0 -z-10" aria-hidden="true" />
+            <div
+              className="absolute -z-10 -bottom-32 -right-32 w-80 h-80 rounded-full bg-[#B9FF66]/15 blur-3xl"
+              aria-hidden="true"
+            />
+            <p className="font-space-grotesk text-2xl md:text-3xl font-bold tracking-[-0.03em]">What happens next</p>
+            <ol className="mt-8 flex flex-col">
+              {NEXT_STEPS.map((step, i) => (
+                <li key={step.title} className="grid grid-cols-[2.5rem_1fr] gap-3 border-t border-white/10 py-5">
+                  <span className="font-space-grotesk text-sm font-semibold tabular-nums text-[#B9FF66]">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <div>
+                    <p className="font-space-grotesk text-base font-semibold">{step.title}</p>
+                    <p className="mt-1 font-space-grotesk text-sm leading-relaxed text-white/55">{step.text}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+            <div className="mt-auto pt-8 border-t border-white/10">
+              <p className="font-space-grotesk text-xs font-medium uppercase tracking-[0.16em] text-white/40">
+                Prefer email?
+              </p>
+              {ContactUsSectionInfo.map((info) => (
+                <a
+                  key={info.id}
+                  href={info.link}
+                  className="mt-2 block w-fit break-all font-space-grotesk text-base font-semibold border-b border-[#B9FF66] transition-colors duration-150 hover:text-[#B9FF66]">
+                  {info.value}
+                </a>
+              ))}
             </div>
-          </div>
+          </aside>
         </div>
       </div>
     </div>

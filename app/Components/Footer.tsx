@@ -1,11 +1,14 @@
 "use client";
 import ThinkArqWhiteLogo from "@/app/Assets/Images/thinkarq-white-logo.webp";
-import clsx from "clsx";
 import Image from "next/image";
 import Link from "next/link";
 import React, { useContext, useState } from "react";
 import { ContactUsSectionInfo } from "../Constant/CotactUsInfo";
+import { HirePageArray } from "../Constant/HirePagesArray";
 import { NavbarLinks } from "../Constant/NavbarConstant";
+import { AiMlServicesDataArray } from "../Constant/Services/Ai-Ml-Services";
+import { DataEngineeringServiceArray } from "../Constant/Services/DataEngineeringService";
+import { DigitalMarketingServices } from "../Constant/Services/DigitalMarketingServices";
 import { SocialMediaLinksArray } from "../Constant/SocialMediaConstant";
 
 const BASE_URL = process.env.NEXT_PUBLIC_ORBIT_CONTACT_FORM_BASE_URL;
@@ -15,7 +18,21 @@ const ORBIT_SUBSCRIBE_NEWS_LETTER = process.env.NEXT_PUBLIC_ORBIT_SUBSCRIBE_NEWS
 
 import { NotificationContext, NotificationContextApiProps } from "../Context/Notification/NotificationContextApi";
 import { isValidEmail } from "../Helper/Helper";
-import Input from "./Common/Input";
+import { prettify } from "../Helper/ui";
+import { HiArrowRight } from "react-icons/hi";
+const SERVICE_LINKS = [
+  ...AiMlServicesDataArray.slice(0, 3),
+  ...DataEngineeringServiceArray.slice(0, 2),
+  ...DigitalMarketingServices.slice(0, 2),
+];
+
+const COLUMNS = [
+  { title: "Studio", span: "md:col-span-2", links: NavbarLinks.map((l) => ({ label: l.label, href: l.href })) },
+  { title: "Services", span: "md:col-span-3", links: [...SERVICE_LINKS.map((s) => ({ label: prettify(s.text), href: s.href })), { label: "All services", href: "/services" }] },
+  { title: "Hire", span: "md:col-span-2", links: HirePageArray.map((h) => ({ label: h.text, href: h.href })) },
+  { title: "Legal", span: "md:col-span-2", links: [{ label: "Privacy Policy", href: "/privacy-policy" }, { label: "Sitemap", href: "/sitemap" }] },
+];
+
 function Footer() {
   const [email, setEmail] = useState<string>("");
   const [showError, setShowError] = useState<boolean>(false);
@@ -26,7 +43,7 @@ function Footer() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
-    if (email == "" && !isValidEmail(email)) {
+    if (email.trim() === "" || !isValidEmail(email)) {
       setShowError(true);
       return;
     } else {
@@ -67,160 +84,152 @@ function Footer() {
     }
   };
   return (
-    <div className="pt-10 lg:pt-12 xl:pt-24">
-      <div className="think-arq-container">
-        <div className="w-full h-full rounded-t-[15px] md:rounded-t-[30px] lg:rounded-t-[45px] bg-[var(--theme-black-color)]  p-8 lg:p-10 xl:p-14">
-          <div className="w-full h-full">
-            <div className="w-full h-full flex items-center justify-between gap-5 flex-col md:flex-row">
-              <Link href={"/"} title="ThinkArq Logo" aria-label="ThinkArq Logo" className="w-fit h-fit -ml-1">
-                <Image
-                  src={ThinkArqWhiteLogo}
-                  className="w-[180px] h-[50px]"
-                  alt="ThinkArq Logo"
-                  width={140}
-                  height={40}
-                  title="ThinkArq Logo"
-                />
-              </Link>
-              <div className="w-fit items-center justify-center gap-5 hidden md:flex">
-                {NavbarLinks?.map((link) => (
-                  <Link
-                    key={link.id}
-                    href={link.href}
-                    title={link.label}
-                    aria-label={link.label}
-                    className="text-white font-space-grotesk text-lg font-medium">
-                    {link.label}
-                  </Link>
-                ))}
-              </div>
-              <div className="w-fit items-center justify-center gap-5 hidden md:flex">
-                {SocialMediaLinksArray?.map((link) => (
-                  <Link
-                    key={link?.label}
-                    href={link?.link}
-                    aria-label={link?.label}
-                    title={link?.label}
-                    target={link?.target}
-                    className="text-(--theme-black-color) bg-white font-space-grotesk text-lg font-medium flex items-center justify-center p-1.5 rounded-full">
-                    {link?.icon}
-                  </Link>
-                ))}
-              </div>
-            </div>
-            <div className="flex flex-col lg:flex-row items-stretch justify-start pt-14 gap-10 lg:gap-5 xl:gap-20">
-              <div className="w-fit lg:max-w-[330px]">
-                <span className="bg-[#B9FF66] font-space-grotesk text-base font-semibold px-1 pb-0.5 rounded-md capitalize inline-flex">
-                  contact us:
+    <footer className="px-2 md:px-3 pb-2 md:pb-3 pt-16 md:pt-24">
+      <div className="relative isolate overflow-hidden rounded-[28px] md:rounded-[40px] bg-[#0E0F15] text-white">
+        <div className="home-hero-grid absolute inset-0 -z-10" aria-hidden="true" />
+        <div
+          className="absolute -z-10 -top-48 left-1/3 w-[620px] h-[620px] rounded-full bg-[#B9FF66]/[0.07] blur-3xl"
+          aria-hidden="true"
+        />
+
+        <div className="home-wrap pt-16 md:pt-24">
+          {/* Statement + newsletter */}
+          <div className="grid lg:grid-cols-12 gap-12 lg:gap-12 items-end">
+            <div className="lg:col-span-7">
+              <p className="font-space-grotesk font-bold tracking-[-0.05em] leading-[0.92] text-[clamp(2.75rem,7vw,6rem)]">
+                Let’s build
+                <br />
+                <span className="text-[#B9FF66]">what’s next.</span>
+              </p>
+              <Link
+                href="/contact"
+                className="home-btn home-press mt-10 font-space-grotesk inline-flex items-center gap-3 rounded-full bg-[#B9FF66] pl-7 pr-2 py-2 text-base md:text-lg font-semibold text-[#191A23]">
+                Start a project
+                <span className="grid place-items-center w-10 h-10 rounded-full bg-[#191A23] text-[#B9FF66]">
+                  <HiArrowRight className="home-btn-arrow w-5 h-5" aria-hidden="true" />
                 </span>
-                <div className="flex flex-col items-start justify-start gap-2 pt-7">
-                  {ContactUsSectionInfo?.map((item) => (
-                    <div
-                      key={item?.id}
-                      className={clsx(
-                        "w-full flex items-center justify-start gap-1 font-space-grotesk",
-                        item?.className
-                      )}>
-                      <span className="inline-flex text-lg font-medium text-white">{item?.label}:</span>
-                      {item?.link ? (
-                        <Link
-                          href={item?.link}
-                          target={item?.target}
-                          aria-label={item.value}
-                          title={item.value}
-                          className="text-base text-white/70">
-                          {item?.value}
-                        </Link>
-                      ) : (
-                        <p className="text-base text-white/70 mt-1 lg:mt-0">{item?.value}</p>
-                      )}
-                    </div>
-                  ))}
-                </div>
-              </div>
-              <form
-                onSubmit={handleSubmit}
-                className="grow bg-[#292A32] rounded-2xl p-6 lg:p-6 xl:p-8 flex items-center flex-sm-row justify-center gap-3 md:gap-3 xl:gap-5">
-                <Input
+              </Link>
+            </div>
+
+            <form
+              onSubmit={handleSubmit}
+              noValidate
+              className="lg:col-span-5 rounded-[24px] border border-white/10 bg-white/[0.04] p-6 md:p-7 backdrop-blur-sm">
+              <label htmlFor="footer-email" className="font-space-grotesk text-lg font-semibold">
+                Get the newsletter
+              </label>
+              <p className="mt-1 font-space-grotesk text-sm text-white/50">
+                Occasional notes on AI, data and growth. No spam.
+              </p>
+              <div className="mt-5 flex flex-col sm:flex-row gap-2">
+                <input
+                  id="footer-email"
                   type="email"
-                  className="bg-white text-black rounded-lg text-sm md:text-base"
-                  placeHolder="Enter Your Email"
+                  autoComplete="email"
+                  placeholder="you@company.com"
                   value={email}
-                  setValue={setEmail}
-                  showError={showError}
-                  errorMessage={
-                    showError
-                      ? email.trim() === ""
-                        ? "This field is required."
-                        : !isValidEmail(email)
-                        ? "Please enter a valid email address."
-                        : ""
-                      : ""
-                  }
+                  onChange={(e) => {
+                    setEmail(e.target.value);
+                    if (showError) setShowError(false);
+                  }}
                   disabled={loading}
+                  aria-invalid={showError}
+                  aria-describedby={showError ? "footer-email-error" : undefined}
+                  className="min-w-0 flex-1 rounded-full border border-white/15 bg-white/[0.06] px-5 py-3.5 font-space-grotesk text-base text-white placeholder:text-white/35 outline-none transition-colors duration-150 focus:border-[#B9FF66] disabled:opacity-60"
                 />
                 <button
                   type="submit"
                   disabled={loading}
-                  className="w-full md:w-fit font-space-grotesk text-sm lg:text-base pt-3 pb-3.5 px-2 lg:px-8 text-black bg-[#B9FF66] rounded-lg border-0 cursor-pointer text-nowrap disabled:opacity-60 disabled:cursor-not-allowed">
-                  {loading ? "Subscribing..." : "Subscribe to news"}
+                  className="home-press shrink-0 rounded-full bg-white px-6 py-3.5 font-space-grotesk text-base font-semibold text-[#191A23] hover:bg-[#B9FF66] disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer">
+                  {loading ? "Subscribing…" : "Subscribe"}
                 </button>
-              </form>
-            </div>
-            <div className="flex flex-sm-row gap-5 items-center justify-between grow w-full py-10 md:hidden">
-              <div className="w-fit flex items-center justify-center gap-5 overflow-hidden">
-                {NavbarLinks?.map((link) => (
-                  <Link
-                    key={link.id}
-                    href={link.href}
-                    aria-label={link.label}
-                    title={link.label}
-                    className="text-white font-space-grotesk text-lg font-medium">
-                    {link.label}
-                  </Link>
-                ))}
               </div>
-              <div className="w-fit flex items-center justify-center gap-5">
+              {showError ? (
+                <p id="footer-email-error" className="mt-2 px-2 font-space-grotesk text-sm text-rose-400">
+                  {email.trim() === "" ? "This field is required." : "Please enter a valid email address."}
+                </p>
+              ) : null}
+            </form>
+          </div>
+
+          {/* Link columns */}
+          <div className="mt-16 md:mt-24 grid grid-cols-2 md:grid-cols-12 gap-x-6 gap-y-12 border-t border-white/10 pt-12 md:pt-16">
+            <div className="col-span-2 md:col-span-3 flex flex-col gap-6">
+              <Link href="/" title="ThinkArq" aria-label="ThinkArq home" className="w-fit">
+                <Image src={ThinkArqWhiteLogo} className="w-[150px] h-auto" alt="ThinkArq" width={150} height={42} />
+              </Link>
+              <p className="max-w-xs font-space-grotesk text-sm leading-relaxed text-white/50">
+                AI development, data engineering and growth marketing for businesses in the USA &amp; Europe.
+              </p>
+              <div className="flex flex-col gap-1">
+                {ContactUsSectionInfo?.map((item) =>
+                  item?.link ? (
+                    <Link
+                      key={item.id}
+                      href={item.link}
+                      target={item?.target}
+                      className="w-fit font-space-grotesk text-base text-white border-b border-white/20 transition-colors duration-150 hover:border-[#B9FF66]">
+                      {item.value}
+                    </Link>
+                  ) : (
+                    <p key={item.id} className="font-space-grotesk text-base text-white/70">
+                      {item.value}
+                    </p>
+                  )
+                )}
+              </div>
+              <div className="flex items-center gap-2">
                 {SocialMediaLinksArray?.map((link) => (
                   <Link
                     key={link?.label}
                     href={link?.link}
-                    aria-label={link?.label}
-                    title={link?.label}
+                    aria-label={link?.value}
+                    title={link?.value}
                     target={link?.target}
-                    className="text-(--theme-black-color) bg-white font-space-grotesk text-lg font-medium flex items-center justify-center p-1.5 rounded-full">
+                    className="home-press grid place-items-center w-10 h-10 rounded-full bg-white/[0.08] text-white hover:bg-[#B9FF66] hover:text-[#191A23]">
                     {link?.icon}
                   </Link>
                 ))}
               </div>
             </div>
-            <div className="border-t border-t-white md:mt-14 pt-10">
-              <div className="w-full flex-col gap-5 md:flex-row md:gap-0 flex items-center justify-between">
-                <p className="font-space-grotesk text-base text-white/70">
-                  © {new Date().getFullYear()} ThinkArq Studios. All Rights Reserved.
+
+            {COLUMNS.map((col) => (
+              <div key={col.title} className={col.span}>
+                <p className="font-space-grotesk text-xs font-semibold uppercase tracking-[0.16em] text-white/35">
+                  {col.title}
                 </p>
-                <div className="flex items-center justify-end gap-10">
-                  <Link
-                    aria-label="Sitemap"
-                    title="Sitemap"
-                    href="/sitemap"
-                    className="text-white/70 transition-all hover:text-white hover:underline">
-                    Sitemap
-                  </Link>
-                  <Link
-                    aria-label=" Privacy Policy"
-                    title="Privacy Policy"
-                    href="/privacy-policy"
-                    className="text-white/70 transition-all hover:text-white hover:underline">
-                    Privacy Policy
-                  </Link>
-                </div>
+                <ul className="mt-5 flex flex-col gap-3">
+                  {col.links.map((link) => (
+                    <li key={link.href + link.label}>
+                      <Link
+                        href={link.href}
+                        className="font-space-grotesk text-[15px] text-white/70 transition-colors duration-150 hover:text-white">
+                        {link.label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
               </div>
-            </div>
+            ))}
+          </div>
+
+          {/* Bottom bar */}
+          <div className="mt-16 flex flex-col-reverse md:flex-row gap-3 items-start md:items-center justify-between border-t border-white/10 py-8">
+            <p className="font-space-grotesk text-sm text-white/45">
+              © {new Date().getFullYear()} ThinkArq Studios. All Rights Reserved.
+            </p>
+            <p className="font-space-grotesk text-sm text-white/45">Think. Build. Disrupt.</p>
           </div>
         </div>
+
+        {/* Wordmark */}
+        <div className="pointer-events-none select-none overflow-hidden" aria-hidden="true">
+          <p className="home-outline-text -mb-[0.2em] text-center font-space-grotesk font-bold leading-none tracking-[-0.06em] text-[clamp(5rem,21vw,20rem)] opacity-50">
+            ThinkArq
+          </p>
+        </div>
       </div>
-    </div>
+    </footer>
   );
 }
 
